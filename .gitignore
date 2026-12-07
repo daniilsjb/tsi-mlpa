@@ -1,0 +1,18 @@
+# Dataset
+data/*/*
+!data/*/.gitkeep
+
+# Outputs
+models/*
+!models/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# CatBoost
+catboost_info/
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
