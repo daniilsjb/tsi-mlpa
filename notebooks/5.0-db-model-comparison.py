@@ -480,7 +480,7 @@ project_tests = paired_tests(project_pairs, class_sizes)
 project_tests.style.format(TEST_FORMAT)
 
 # %% [markdown]
-# **The gain is clear in five projects**: Chart, Collections, Gson, JxPath, and Lang (only just, $p = 0.049$). In Cli, Codec, Csv, and JacksonXml, with 8 to 47 classes each, the tests have little power and cannot tell the models apart. In Cli and Codec, the weighted mean is even lower than the baseline's (-0.051 and -0.057).
+# **The gain is clear in five projects**: Chart, Collections, Gson, JxPath, and Lang (only just, $p = 0.049$). In Cli, Csv, and JacksonXml, with 8 to 27 classes each, the tests have little power and cannot tell the models apart. Codec has 47 classes, more than Gson, but shows no gain: the final model wins 43% of them and loses 49%. In Cli and Codec, the weighted mean is even lower than the baseline's (-0.051 and -0.057).
 
 # %% [markdown]
 # ## 7. What the model learned
@@ -660,7 +660,7 @@ project_importance = drops.groupby("family")[list(class_sizes.index.unique("proj
 project_importance.style.format("{:.3f}").background_gradient(cmap="RdBu", vmin=-0.15, vmax=0.15, axis=None)
 
 # %% [markdown]
-# **The operator matters in every project, the enclosing method does not.** The method family matters most in Chart, Collections, and Gson, and not at all in Cli, Codec, and Csv, the three projects where the final model stays within 0.01 of the paper. A likely reason is that a method name helps only if it recurs in other classes of the project, which is rarer in small projects.
+# **The operator matters in every project, the enclosing method does not.** The method family matters most in Chart, Collections, and Gson, and not at all in Cli, Codec, and Csv, the three projects where the final model stays within 0.01 of the paper. In small projects, such as Cli and Csv, method names may recur too rarely in other classes to help. Codec is not small, so this does not explain its result.
 
 # %% [markdown]
 # ## Summary

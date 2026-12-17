@@ -12,8 +12,8 @@ detect them. Kaufman et al. (2022) proposed to rank mutants by their *test compl
 As measuring TCAP requires running every test, they predicted it from 24 static features with ridge regression. This
 study asks whether new features and non-linear algorithms predict TCAP better, and which features matter most.
 
-- **Prediction.** LightGBM on 48 static features ranks mutants better than the authors' model in 72% of the Java
-  classes, a consistent but modest gain. The new features help mainly in combination with the non-linear algorithm.
+- **Prediction.** LightGBM on 48 static features ranks mutants better than the baseline in 72% of the Java classes. The
+  gain is modest and uneven across projects. The new features mainly help the non-linear algorithm.
 - **Interpretation.** The mutation operator is the strongest predictor, followed by the enclosing method. A
   method's role, such as `equals` or a constructor, informs the model more than the mutant's position in the code.
 

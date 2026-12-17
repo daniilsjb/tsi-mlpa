@@ -87,7 +87,7 @@ print(f"Share of the covered mutants: {single_line_method.mean():.1%}")
 # %% [markdown]
 # The formula then divides 0 by 0, so the value is undefined rather than unobserved.
 #
-# **Treatment:** mean imputation, as in the paper.
+# **Treatment:** mean imputation, as in the paper, for models that cannot handle missing values. LightGBM and CatBoost can, so they receive the values as missing.
 
 # %% [markdown]
 # ## 2. Outliers
@@ -226,7 +226,7 @@ tied_operators.head(5).to_frame()
 
 # %% [markdown]
 # - Node types are missing only for statement deletions, and become `"Unknown"`.
-# - `lineRatio` is undefined only for the 4,917 mutants (2.7%) of single-line methods, and is mean-imputed.
+# - `lineRatio` is undefined only for the 4,917 mutants (2.7%) of single-line methods, and is imputed where required.
 # - The extreme nesting counts, up to 37, come from real `else if` chains, so all values are kept.
 # - The authors' method key merges same-named methods across classes, which affects 46.8% of the covered mutants.
 # - The do-while double count makes `nestingLoop` and `nestingTotal` wrong for 826 mutants.
